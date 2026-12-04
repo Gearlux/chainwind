@@ -7,8 +7,8 @@ Farside ETF flows, MVRV Z-score) and a local web UI that displays each tracked t
 A **tracker** is one displayable series — a price chart or an indicator. Each tracker ties together
 where its data lives on disk (a zarr written by one of the downloaders), how to (re)fetch it, and how
 to draw it. The builtin set ships with a **Bitcoin price tracker** (candlesticks), the **MVRV
-Z-Score** (a zone-shaded indicator), and an **Ethereum MVRV ratio** tracker; the other downloaders
-slot in by extending the registry.
+Z-Score** (a zone-shaded indicator), an **Ethereum MVRV ratio** tracker and a **CoinGecko Bitcoin
+price** line; the other downloaders slot in by extending the registry.
 
 ### MVRV: Bitcoin vs. multi-asset
 
