@@ -1,9 +1,18 @@
 # chainwind — backlog
 
-Open work for this project. Cross-cutting / multi-project initiatives live in the
-workspace root `TASKS.md`. Completed items are not archived here — git history is the record.
+Open work for this project. Cross-project work lives in the workspace root `TASKS.md`. Completed items are deleted;
+git history is the record.
 
-- [ ] Wire updaters for the remaining view-only families (coinalyze liquidations/OI, derived dominance/SSR recompute) so they're refreshable too. @low
-- [ ] Coin tab (per-coin OHLCV + overlays + backtest panel) and portfolio tab. @medium @feature
-- [ ] Richer indicator widgets (Fear & Greed gauge, ETF-flow diverging bars) via the registry + ECharts. @low
-- [ ] **`CHAINWIND_HTTP_HOST` can bind the server to a public address** @low @bug — `chainwind serve` is meant to bind loopback only, but `chainwind/chainwind/server.py:169` (`host = os.environ.get("CHAINWIND_HTTP_HOST", host)`) lets the variable override the `host` argument with no warning: measured with a stubbed `uvicorn.run`, `CHAINWIND_HTTP_HOST=0.0.0.0` gives `{'host': '0.0.0.0', 'port': 8770}` and the log line `chainwind UI on http://0.0.0.0:8770`. `tests/test_server.py:144-153` tests only the explicit argument, never the variable. `CHAINWIND_HTTP_PORT` overrides `--port` the same way: both variables WIN over the command-line flags rather than filling in when a flag is absent (the README documents that today; decide it with the host question).
+- [ ] **Updaters for the view-only families** @low — `discovery._discover_view_only` lists Coinalyze liquidations and
+  the derived dominance / SSR stores with no `downloader_factory`, so `chainwind update <id>` refuses them. Done: each
+  family has a factory (traidwind's downloader or compute config) and updates from the CLI and the UI.
+- [ ] **Coin tab and portfolio tab** @medium @feature — `frontend/src/App.tsx` has neither. The coin tab: per-coin
+  OHLCV with overlays, per-dataset freshness with a one-click "Download missing", and a backtest panel built on
+  traidwind's `FreqtradeAdapter`.
+- [ ] **Richer indicator widgets** @low — a Fear & Greed gauge and ETF-flow diverging bars, chosen through
+  `TrackerSpec.chart_type` and drawn with ECharts; `frontend/src/components/IndicatorChart.tsx` draws lines only.
+- [ ] **`CHAINWIND_HTTP_HOST` can bind the server to a public address** @low @bug — `server.serve` takes the variable
+  over its `host` argument with no check, so `CHAINWIND_HTTP_HOST=0.0.0.0` serves publicly;
+  `tests/test_server.py::test_serve_invokes_uvicorn` tests the argument only. `CHAINWIND_HTTP_PORT` wins over
+  `--port` the same way (the README documents both). Decide: refuse a non-loopback host, or drop the variable; and
+  whether a variable fills in only when the flag is absent. Done: the choice is in `server.serve` under a test.
