@@ -38,15 +38,16 @@ recordstream run chainwind/config/download_coinmetrics_mvrv.yaml
   sentiment / macro / funding / liquidations) and listed in a grouped, searchable sidebar with a
   freshness dot and an **Update** button. Datasets with no known downloader (derived dominance / SSR /
   liquidations) show as **view-only**. No hardcoded list — the catalog reflects what's on disk.
-- **Panels** — click any dataset to open its chart. Prices render as TradingView candlesticks; indicators
-  render as ECharts lines (MVRV is colour-coded by value zone: accumulation / neutral / elevated / top).
+- **Panels** — click any dataset to open its chart. Exchange OHLCV prices render as TradingView candlesticks;
+  single-value series (discovered prices, indicators) render as ECharts lines (MVRV is colour-coded by value zone:
+  accumulation / neutral / elevated / top).
 - **Compare** — tick several datasets to overlay them in one chart, with a **% change ↔ raw** toggle
   (% change from the window start is cross-scale comparable; raw puts each series on its own y-axis).
 - **Update / freshness** — `chainwind update <id>` (re)downloads a dataset incrementally; `chainwind
   freshness` / `catalog` report what is missing or stale and which datasets are updatable. All reuse the
   existing `@configurable` downloaders.
-- **Local-only** — `chainwind serve` starts a FastAPI server on `127.0.0.1` and opens your browser.
-  Never binds publicly; future upgrade path to PyWebView / Tauri preserved.
+- **Local by default** — `chainwind serve` starts a FastAPI server on `127.0.0.1` and opens your browser;
+  `CHAINWIND_HTTP_HOST` overrides the address. Future upgrade path to PyWebView / Tauri preserved.
 - **Coin / portfolio tabs** — future work; the tracker registry + catalog are the foundation.
 
 ## Install (development)
@@ -121,6 +122,6 @@ update` builds and runs it (setting `skip_if_fresh=False` under `--force`).
 - **chainwind** adds the crypto-website downloaders, the `TrackerSpec` registry
   (`chainwind/trackers.py`), the zarr→JSON series reader (`chainwind/series.py`), the update/freshness
   methods (`chainwind/update.py`), the FastAPI server (`chainwind/server.py`), and the React UI
-  (`chainwind/frontend/`).
+  (`frontend/`).
 - **Charts split by role** — `lightweight-charts` for financial price panes (candlesticks + volume),
   `echarts` for indicators with value-zone shading and future gauges / diverging bars.

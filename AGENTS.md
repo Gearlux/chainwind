@@ -39,7 +39,9 @@ the `[http]` extra. Optional in the workspace: `active = false` in `workspace.to
 ### MVRV
 
 - **MVRV is two downloaders, split by coverage:** `DownloadMVRVZScore` is Bitcoin-only and writes `[mvrv_zscore]`;
-  `DownloadCoinMetricsMVRV` is multi-asset, derives the Z-Score locally and writes `[mvrv, mvrv_zscore]`.
+  `DownloadCoinMetricsMVRV` is multi-asset, derives the Z-Score locally and writes `[mvrv, mvrv_zscore]`
+  (`tests/test_download_mvrv_z_score.py::TestDownloadMVRVZScore::test_run_writes_zarr`,
+  `tests/test_download_coinmetrics_mvrv.py::TestDownloadCoinMetricsMVRV::test_run_writes_two_columns`).
 - **An unsupported or gated asset (Solana) logs `[unsupported]`, writes nothing and never raises**
   (`tests/test_download_coinmetrics_mvrv.py::TestDownloadCoinMetricsMVRV::test_unsupported_asset_logs_warning`).
 - **The two Z-Scores are not scale-comparable:** chart the ratio of a CoinMetrics series and attach no `zones` unless
@@ -58,7 +60,8 @@ the `[http]` extra. Optional in the workspace: `active = false` in `workspace.to
 ### The catalog
 
 - **The catalog is disk truth:** `trackers.catalog()` is `discovery.discover_trackers()` merged with the curated
-  `BUILTIN_TRACKERS`, matched by `zarr_path`. A curated tracker not yet on disk still lists, as missing.
+  `BUILTIN_TRACKERS`, matched by `zarr_path`. A curated tracker not yet on disk still lists, as missing
+  (`tests/test_discovery.py::test_catalog_merges_curated_overlay`).
 - **Discovery's path-to-id conventions are the exact inverse of the writers (`traidwind.paths._zarr_path`):** disk
   `BTC_USDT:USDT` is CCXT `BTC/USDT:USDT`; only `spot/` and `futures/` are walked (`tests/test_discovery.py`).
 - **A dataset with no downloader is view-only:** `update_tracker` raises `ValueError` and the server answers HTTP 400
@@ -67,7 +70,8 @@ the `[http]` extra. Optional in the workspace: `active = false` in `workspace.to
 
 ### The UI
 
-- **The renderer comes from `TrackerSpec.chart_lib`:** `lightweight-charts` for prices, ECharts for zoned indicators.
+- **The renderer comes from `TrackerSpec.chart_lib`:** `lightweight-charts` for exchange OHLCV and curated prices,
+  ECharts for discovered single-column series and zoned indicators.
   Never hard-code a library per panel.
 - **Before `setData`, times are deduped by business day, last wins** (`dedupeByTime` in
   `frontend/src/components/PriceChart.tsx`): `lightweight-charts` needs strictly ascending unique times. No test pins
